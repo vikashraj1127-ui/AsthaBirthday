@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Letter - Birthday Girl Astha</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --emerald: #046307;
+            --purple: #4B0082;
+            --gold: #D4AF37;
+            --silver: #C0C0C0;
+            --black: #010101;
+            --font-royal: 'Playfair Display', serif;
+            --font-serif: 'EB Garamond', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Prevent webpage scroll */
+            font-family: var(--font-serif);
+            background: url('https://res.cloudinary.com/nxcme7bw/image/upload/v1784318298/queen_court_me7cd9.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* ══════════════════════════════════
+           ROYAL DECORATIVE BORDER
+           ══════════════════════════════════ */
+        .viewport-frame {
+            position: fixed;
+            inset: 0;
+            border: 12px solid var(--gold);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .viewport-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 2px solid var(--silver);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        /* ══════════════════════════════════
+           INITIAL SCENE
+           ══════════════════════════════════ */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 40px;
+            text-align: center;
+            background: rgba(1, 1, 1, 0.4); /* Subtle darkening for readability */
+        }
+
+        .header-section h1 {
+            font-family: var(--font-royal);
+            color: var(--silver);
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .silver-underline {
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--silver), transparent);
+            margin: 0 auto 20px;
+        }
+
+        .description {
+            color: #fff;
+            max-width: 650px;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* Letter & Seal Positioning */
+        .letter-box {
+            position: relative;
+            width: 320px;
+            margin-bottom: 40px;
+            transition: transform 0.5s ease;
+        }
+
+        .rolled-letter-img {
+            width: 100%;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+        }
+
+        .seal-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .seal-img:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+        /* ══════════════════════════════════
+           ROYAL BUTTONS
+           ══════════════════════════════════ */
+        .royal-btn {
+            background: linear-gradient(135deg, #e0e0e0 0%, #C0C0C0 50%, #8e8e8e 100%);
+            color: var(--black);
+            font-family: var(--font-royal);
+            font-weight: bold;
+            padding: 18px 45px;
+            border: 2px solid var(--silver);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .royal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(192, 192, 192, 0.6);
+            background: linear-gradient(135deg, #fff, var(--silver));
+        }
+
+        /* ══════════════════════════════════
+           OPENED LETTER OVERLAY
+           ══════════════════════════════════ */
+        .letter-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            max-width: 800px;
+            height: 85vh;
+            background: url('https://res.cloudinary.com/nxcme7bw/image/upload/v1784317634/atlas_texture_zq4s1d.jpg');
+            background-size: cover;
+            border: 10px solid var(--gold);
+            z-index: 2000;
+            padding: 60px;
+            box-shadow: 0 0 100px rgba(0,0,0,0.9);
+        }
+
+        .scrollable-content {
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 20px;
+            text-align: left;
+        }
+
+        /* Custom Scrollbar */
+        .scrollable-content::-webkit-scrollbar { width: 8px; }
+        .scrollable-content::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        .letter-header-seal {
+            width: 150px;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .typewriter-container {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: #2c1e11;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* Ensure the button is hidden and centered */
+        #nextPageBtn {
+        display: none; /* Crucial: Hidden by default */
+        margin-top: 50px;
+        margin-bottom: 30px;
+        text-decoration: none;
+         text-align: center;
+         opacity: 0;
+        transition: opacity 1s ease-in; /* Smooth fade-in effect */
+        }
+    </style>
+</head>
+<body>
+
+<div class="viewport-frame"></div>
+
+<div class="main-container" id="initialView">
+    <div class="header-section">
+        <h1>The Royal Letter</h1>
+        <div class="silver-underline"></div>
+        <p class="description">
+            To the honored recipient: A Royal letter from the Sovereign of the Vikash. 
+            The contents herein are of the utmost confidentiality.
+        </p>
+    </div>
+
+    <div class="letter-box">
+        <img src="https://res.cloudinary.com/nxcme7bw/image/upload/v1784318299/rolled_letter_jtmrih.png" alt="Rolled Letter" class="rolled-letter-img">
+        <img src="https://res.cloudinary.com/nxcme7bw/image/upload/v1783875749/Birthday_Logo_gubvgn.png" alt="Royal Seal" class="seal-img">
+    </div>
+
+    <button class="royal-btn" onclick="openRoyalLetter()">Permission to Open Letter, Your Majesty</button>
+</div>
+
+<div class="letter-overlay" id="letterOverlay">
+    <div class="scrollable-content">
+        <img src="https://res.cloudinary.com/nxcme7bw/image/upload/v1783875749/Birthday_Logo_gubvgn.png" alt="Royal Seal" class="letter-header-seal">
+        <div class="silver-underline" style="width: 100%; opacity: 0.5;"></div>
+        
+        <div id="typewriter" class="typewriter-container"></div>
+
+        <a href="page11.html" id="nextPageBtn" class="royal-btn">Enter The Game Zone: Flip Card</a>
+    </div>
+</div>
+<audio id="memory-audio" loop>
+            <source src="https://res.cloudinary.com/nxcme7bw/video/upload/v1784408632/balcony_theme_x5u1wp.mp3" type="audio/mpeg">
+       </audio>
+
+<script>
+    const message = `To, 
+    The Queen of Heart, 
+    My Dear Astha(Missy),
+    Greetings,
+    
+    My Dearest Astha,
+    Happy Birthday, my love! 
+    
+    Today is all about celebrating the most incredible person in my world. While the rest of the world knows you as Astha, my heart only knows you as Missy—the girl who stepped into my life and changed it forever. Words often feel too small to hold the amount of love I have for you, but today, I want to try to give you a piece of my heart wrapped in these lines.Looking back at our journey, I am constantly filled with gratitude. Every laugh we have shared, every quiet moment we have spent together, and every little inside joke we hold has become a treasure to me. 
+    
+    You have this magical ability to bring light into my darkest days. Just a smile from you, Missy, can completely rewrite a bad day and turn it into something beautiful. Your kindness, your warmth, and your beautiful soul inspire me to be a better person every single day.I love everything about you. I love the way your eyes light up when you talk about something you care about. I love the comfort of holding your hand, feeling like completely everything is right with the world when you are near. You are not just my girlfriend; you are my safest harbor, my absolute best friend, and my ultimate dream come true.
+    
+    As you step into this new year of your life, my biggest wish is for your happiness. I want to see you achieve every single goal you have set for yourself. I want to be the person standing right beside you, cheering the loudest for your victories and holding you tight through any challenges. I promise to keep loving you fiercely, to cherish you, and to respect you through all the chapters of our lives.Today is the perfect reminder of how lucky I am to have you. 
+    
+    I hope this birthday brings you as much joy, laughter, and peace as you constantly bring into my life. May your day be filled with all your favorite things, sweet surprises, and the deep knowledge of how deeply you are cherished.Happy Birthday, my beautiful Astha. Happy Birthday, my sweet Missy. Here is to you, to us, and to a lifetime of celebrating beautiful moments together.
+    
+    With all my love, forever and always.
+    
+    From Vikash🖤`;
+
+    function openRoyalLetter() {
+        // Fade out initial view
+        document.getElementById('initialView').style.transition = "opacity 0.8s";
+        document.getElementById('initialView').style.opacity = "0";
+        
+        setTimeout(() => {
+            document.getElementById('initialView').style.display = "none";
+            const overlay = document.getElementById('letterOverlay');
+            overlay.style.display = "block";
+            startTyping();
+        }, 800);
+    }
+
+    function startTyping() {
+    let i = 0;
+    const speed = 40; // Adjust for faster/slower typing
+    const container = document.getElementById("typewriter");
+    const nextBtn = document.getElementById('nextPageBtn');
+
+    function type() {
+        if (i < message.length) {
+            container.textContent += message.charAt(i);
+            i++;
+            
+            // Auto-scroll the letter content so the user sees the latest line
+            const scrollDiv = document.querySelector('.scrollable-content');
+            scrollDiv.scrollTop = scrollDiv.scrollHeight;
+            
+            setTimeout(type, speed);
+        } else {
+            // ALL TEXT IS FINISHED
+            nextBtn.style.display = 'inline-block'; // Make it part of the layout
+            // Small delay to allow the CSS transition to look smooth
+            setTimeout(() => {
+                nextBtn.style.opacity = '1';
+            }, 100);
+        }
+    }
+    type();
+}
+window.addEventListener('click', () => {
+        const audio = document.getElementById('memory-audio');
+        audio.play();
+    }, { once: true });
+</script>
+
+</body>
+</html>
